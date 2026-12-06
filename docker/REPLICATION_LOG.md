@@ -4,23 +4,23 @@ year: 2022
 repo: hku-mars__r3live
 url: https://github.com/hku-mars/r3live
 commit: 6143a38
-paper: R3LIVE: A Robust, Real-time, RGB-colored, LiDAR-Inertial-Visual tightly-coupled state Estimation and mapping package
+paper: "R3LIVE: A Robust, Real-time, RGB-colored, LiDAR-Inertial-Visual tightly-coupled state Estimation and mapping package"
 languages: C++
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/entrypoint.sh, docker/mcap_to_bag.py, docker/record_odom.py, docker/eval_drift.py, docker/r3live_demo.launch, docker/fastlio_demo.launch, docker/livox_ros_driver/
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: downloaded R3LIVE dataset degenerate_seq_02 (paper Experiment-1), 887 MB ROS 2 MCAP from the Hugging Face mirror DapengFeng/MCAP, converted to a 0.8 GB ROS 1 bag
 demo: replays degenerate_seq_02 (LiDAR-degenerate, texture-less indoor loop) through R3LIVE and the FAST-LIO2 baseline headless, reports end-to-start drift, saves the RGB map and reconstructs a textured mesh
 run_command: docker build --progress=plain -t osrr/hku-mars__r3live:demo . && docker run --rm --name osrr_r3live -e ROS_DOMAIN_ID=220 -e ROS_PORT=11520 -v /path/to/data:/data osrr/hku-mars__r3live:demo
 result: success
-result_detail: degenerate_seq_02: R3LIVE closed-loop drift 7.4-8.5 cm / 0.84-1.03 deg over 3 runs (paper 4.57 cm / 1.62 deg), all 1018 LiDAR and 3338 camera frames processed; FAST-LIO2 drifts 34.9 m / 22.6 deg; 4.1 M-point RGB map and 0.97 M-vertex textured mesh produced
+result_detail: "degenerate_seq_02: R3LIVE closed-loop drift 7.4-8.5 cm / 0.84-1.03 deg over 3 runs (paper 4.57 cm / 1.62 deg), all 1018 LiDAR and 3338 camera frames processed; FAST-LIO2 drifts 34.9 m / 22.6 deg; 4.1 M-point RGB map and 0.97 M-vertex textured mesh produced"
 fixes: Google Drive dataset folder gone (404) and OneDrive needs a browser, so used the HF MCAP mirror + rosbags converter; message-only livox_ros_driver package; build livox/FAST-LIO messages first (missing CMake dependencies); link pcl_filters for pcl::VoxelGrid<PointXYZINormal>; Xvfb + xdotool to press 's' in the OpenCV control panel to save the map; scipy 1.3 has no Rotation.magnitude
 image_size: 5.4 GB
 build_minutes: 8
 work_minutes: 60
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
