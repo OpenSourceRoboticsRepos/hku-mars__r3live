@@ -116,7 +116,8 @@ run 2: 32.1 ms), LIO mean 9.8 ms (median 8.0). Paper Table IV (i7-9700K, same se
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2022/repos/hku-mars__r3live
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hku-mars__r3live.git
+cd hku-mars__r3live
 docker build --progress=plain -t osrr/hku-mars__r3live:demo .
 mkdir -p /path/to/data     # the sequence is downloaded and converted here on the first run
 docker run --rm --name osrr_r3live -e ROS_DOMAIN_ID=220 -e ROS_PORT=11520 \
